@@ -34,7 +34,7 @@ function Login() {
         <h1 className="text-center text-3xl md:text-4xl font-bold leading-none">
           <span style={{ color: "#00b481" }}>RS dental</span> <span style={{ color: "#0172db" }}>care</span>
         </h1>
-        <p className="text-center text-[12px] md:text-[14px] text-gray-400">by drg. Rahmatika Sari</p>
+        <p className="text-center text-[12px] md:text-[14px] text-gray-400">by drg. Rahmalita Sari</p>
         <div className="space-y-5">
           <h4 className="text-l font-semibold mt-3 mb-2 px-3">Sign In</h4>
           <form className="flex flex-col  space-y-4 px-3" onSubmit={handleSubmit}>

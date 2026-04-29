@@ -116,7 +116,7 @@ function Patients() {
     };
 
     // Lebar kolom
-    worksheet["!cols"] = [{ wch: 20 }, { wch: 15 }, { wch: 15 }, { wch: 30 }, { wch: 18 }, { wch: 25 }, { wch: 25 }];
+    worksheet["!cols"] = [{ wch: 20 }, { wch: 15 }, { wch: 15 }, { wch: 30 }, { wch: 18 }, { wch: 30 }, { wch: 30 }];
 
     // Styling header (baris ke-3)
     const range = XLSX.utils.decode_range(worksheet["!ref"]);
@@ -201,24 +201,27 @@ function Patients() {
           placeholder="Cari nama atau diagnosa..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-[268px] sm:max-w-md border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 px-3 py-2 rounded-lg text-sm outline-none transition"
+          className="w-[268px] sm:max-w-md border border-gray-200 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 px-3 py-2 rounded-lg text-sm outline-none transition"
         />
       </div>
 
       {/* Tabel */}
-      <div className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
-          <table className="min-w-full text-sm">
-            <thead className="bg-gray-50 border-b border-gray-100">
+          <table className="min-w-full text-sm border-collapse border border-gray-200">
+            <thead className="bg-gray-5">
               <tr>
                 {["Nama", "TTL", "No HP", "Diagnosa", "Therapi", "Tanggal Masuk", "Aksi"].map((h, i) => (
-                  <th key={i} className={`px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wide whitespace-nowrap ${i === 6 ? "text-center" : ""}`}>
+                  <th
+                    key={i}
+                    className={` px-4 py-3 bg-blue-50 border-r border-gray-200 last:border-r-0 text-left last:text-center text-xs font-medium text-gray-600 uppercase tracking-wide whitespace-nowrap ${i === 6 ? "text-center" : ""}`}
+                  >
                     {h}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-50">
+            <tbody>
               {patients
                 .filter((p) => {
                   const keyword = search.toLowerCase();
@@ -226,17 +229,17 @@ function Patients() {
                 })
                 .map((p) => (
                   <tr key={p.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="px-4 py-3 font-medium text-gray-800">{p.nama}</td>
-                    <td className="px-4 py-3 text-gray-500 text-xs">
+                    <td className="border border-gray-200 px-4 py-3 font-medium text-gray-500">{p.nama}</td>
+                    <td className="border border-gray-200 px-4 py-3 text-gray-500 text-xs">
                       {p.tempat_lahir}, {p.tanggal_lahir}
                     </td>
-                    <td className="px-4 py-3 text-gray-500">{p.no_hp}</td>
-                    <td className="px-4 py-3">
+                    <td className="border border-gray-200 px-4 py-3 text-gray-500">{p.no_hp}</td>
+                    <td className="border border-gray-200 px-4 py-3">
                       <span className="inline-block bg-blue-50 text-blue-700 text-xs font-medium px-2 py-1 rounded">{p.diagnosa}</span>
                     </td>
-                    <td className="px-4 py-3 text-gray-500">{p.therapi}</td>
-                    <td className="px-4 py-3 text-gray-400 text-xs whitespace-nowrap">{new Date(p.created_at).toLocaleString("id-ID")}</td>
-                    <td className="px-4 py-3">
+                    <td className="border border-gray-200 px-4 py-3 text-gray-500">{p.therapi}</td>
+                    <td className="border border-gray-200 px-4 py-3 text-gray-500 text-xs whitespace-nowrap">{new Date(p.created_at).toLocaleString("id-ID")}</td>
+                    <td className="border border-gray-200 px-4 py-3">
                       <div className="flex gap-2 justify-center">
                         <button
                           onClick={() => {

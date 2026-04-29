@@ -34,7 +34,7 @@ function Dashboard() {
       <div className="w-full min-h-screen bg-[#fafafa] p-5">
         <div>
           <h1 className="text-center text-[clamp(1.5rem,5vw,3rem)] font-bold text-shadow-sm text-[#0172db] leading-none">Selamat Datang</h1>
-          <p className="text-center text-gray-700 font-semibold mb-10">Drg. Rahmatika Sari</p>
+          <p className="text-center text-gray-700 font-semibold mb-10">Drg. Rahmalita Sari</p>
         </div>
 
         <div className="flex flex-col md:flex-row justify-evenly gap-3">
