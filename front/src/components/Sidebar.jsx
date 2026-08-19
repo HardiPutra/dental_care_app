@@ -4,16 +4,26 @@ import logo from "../assets/Logoo.png";
 function Sidebar({ open, setOpen }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
+  const isAdmin = user.role === "admin";
 
   const handleLogout = () => {
+    localStorage.removeItem("token");
     localStorage.removeItem("user");
     navigate("/");
   };
 
+  // Menu dasar untuk semua role
   const menu = [
     { name: "Dashboard", path: "/dashboard" },
     { name: "Data Pasien", path: "/patients" },
+    { name: "Pengaturan Akun", path: "/settings" },
   ];
+
+  // Menu khusus admin — sisipkan sebelum "Pengaturan Akun"
+  if (isAdmin) {
+    menu.splice(2, 0, { name: "Kelola Staff", path: "/staff" });
+  }
 
   return (
     <div
